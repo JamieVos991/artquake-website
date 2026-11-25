@@ -156,6 +156,14 @@ export const diensten = [
 			{ foto: "maak-je-eigen-kleding", titel: "Maak je eigen kleding", verhouding: "1 / 1" },
 			{ foto: "schilderen-met-de-klas", titel: "Schilderen met de klas", verhouding: "4 / 3" },
 		],
+		// links naar volledige fotoalbums, onder de galerij (nieuwste bovenaan)
+		fotoalbums: [
+			{
+				titel: "Workshopmiddag Artquake x Kunstbende, 22 november 2026",
+				door: "Mike Fotografie",
+				link: "https://www.mikefotografie.nl/artquake/22-11-2026-kunstbende",
+			},
+		],
 		bg: "orange",
 		wide: true,
 		long: true,
