@@ -10,10 +10,10 @@
 		<meta name="text-scale" content="scale" />
 		<!-- GitHub Pages kan geen eigen headers sturen, dus de beveiligingsregels staan hier:
 		     scripts en verbindingen alleen naar de diensten die de site gebruikt (Firebase/Google,
-		     Plausible, de mail-API). Komt er een nieuwe dienst bij, zet die dan ook hier. -->
+		     Cloudflare Web Analytics, de mail-API). Komt er een nieuwe dienst bij, zet die dan ook hier. -->
 		<meta
 			http-equiv="Content-Security-Policy"
-			content="script-src 'self' 'unsafe-inline' https://plausible.io https://challenges.cloudflare.com; connect-src 'self' ws://localhost:* https://*.googleapis.com https://plausible.io https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'"
+			content="script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com; connect-src 'self' ws://localhost:* https://*.googleapis.com https://cloudflareinsights.com https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'"
 		/>
 		<meta name="referrer" content="strict-origin-when-cross-origin" />
 		<!-- niet tonen in een frame van een andere site (tegen clickjacking): GitHub Pages
@@ -38,17 +38,16 @@
 				href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Space+Mono:wght@400;700&display=swap"
 			/>
 		</noscript>
-		<!-- Privacy-friendly analytics by Plausible. Niet op de crewpagina's (daar
+		<!-- Cloudflare Web Analytics, zonder cookies. Niet op de crewpagina's (daar
 		     staat de inlog van de crew) en niet op /annuleren (daar staat de geheime
 		     annuleercode in de link): daar draait geen script van buiten. -->
 		<script>
-			window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-			if (!/^\/(login|dashboard|reserveren|annuleren)(\/|\.html)?$/.test(location.pathname)) {
+			if (!/^/(login|dashboard|reserveren|annuleren)(/|.html)?$/.test(location.pathname)) {
 				var s = document.createElement('script');
-				s.async = true;
-				s.src = 'https://plausible.io/js/pa-L1_Ek66ILEgM7kmrI214g.js';
+				s.defer = true;
+				s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+				s.setAttribute('data-cf-beacon', '{"token": "536ab3b0e9b7440c88c77021c040705c"}');
 				document.head.appendChild(s);
-				plausible.init();
 			}
 		</script>
 		%sveltekit.head%

@@ -6,6 +6,7 @@
   import { agendaPrijs, agendaType, langeDatum } from "$lib/data/agendaTekst.js";
   import { agendaFotoPositie } from "$lib/data/agendaFoto.js";
   import { WHATSAPP } from "$lib/data/site.js";
+  import { kopieerTekst } from "$lib/kopieer.js";
 
   let { data } = $props();
 
@@ -69,23 +70,21 @@
   );
 
   // knop "kopieer link": de eigen link van deze activiteit (/agenda/id)
+  // Lukt kopiëren niet (sommige browsers in apps), dan staat de link in beeld
+  // om zelf te kopiëren in plaats van een onterecht "gekopieerd".
   let linkGekopieerd = $state(false);
+  let handmatigeLink = $state("");
   let kopieerTimer;
   async function kopieerLink() {
     const link = `${location.origin}${base}/agenda/${item.id}`;
-    try {
-      await navigator.clipboard.writeText(link);
-    } catch {
-      // oudere browsers of geen toestemming: via een tijdelijk tekstveld
-      const veld = Object.assign(document.createElement("textarea"), { value: link });
-      document.body.append(veld);
-      veld.select();
-      document.execCommand("copy");
-      veld.remove();
+    if (await kopieerTekst(link)) {
+      handmatigeLink = "";
+      linkGekopieerd = true;
+      clearTimeout(kopieerTimer);
+      kopieerTimer = setTimeout(() => (linkGekopieerd = false), 2000);
+    } else {
+      handmatigeLink = link;
     }
-    linkGekopieerd = true;
-    clearTimeout(kopieerTimer);
-    kopieerTimer = setTimeout(() => (linkGekopieerd = false), 2000);
   }
 </script>
 
@@ -206,6 +205,18 @@
         </svg>
         <span aria-live="polite">{linkGekopieerd ? "LINK GEKOPIEERD" : "KOPIEER LINK"}</span>
       </button>
+      {#if handmatigeLink}
+        <label class="ac-handmatig">
+          <span role="status">Kopiëren lukt hier niet. Kopieer de link zelf:</span>
+          <input
+            type="text"
+            readonly
+            value={handmatigeLink}
+            onfocus={(e) => e.currentTarget.select()}
+            {@attach (veld) => veld.select()}
+          />
+        </label>
+      {/if}
     </div>
   </div>
 </section>
@@ -471,6 +482,26 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+  /* link om zelf te kopiëren, als de knop het niet kan */
+  .ac-handmatig {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 62ch;
+    font: 400 13px/1.4 var(--font-mono);
+  }
+  .ac-handmatig input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--color-bg);
+    background: var(--color-fg);
+    color: var(--color-bg);
+    font: 400 16px/1.2 var(--font-mono);
+  }
+  .ac-handmatig input:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
   }
   /* zelfde knop als "kopieer link" bij de artiesten */
   .ac-kopieer {

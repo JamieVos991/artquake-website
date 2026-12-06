@@ -12,5 +12,5 @@ export const navigatie = [
 ];
 
 // De crewpagina's laden helemaal opnieuw (data-sveltekit-reload), zodat het
-// Plausible-script van de openbare pagina's daar niet meedraait (zie app.html).
+// statistiekscript (Cloudflare Web Analytics) van de openbare pagina's daar niet meedraait (zie app.html).
 export const crewPaginas = ["/login", "/reserveren", "/dashboard"];

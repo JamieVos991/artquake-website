@@ -59,8 +59,8 @@
   <ul>
     <li>Google Firebase: opslag van reserveringen, agenda en artiesten</li>
     <li>
-      Plausible Analytics: anonieme bezoekstatistieken, zonder cookies en
-      zonder persoonsgegevens, met servers in de EU
+      Cloudflare Web Analytics: anonieme bezoekstatistieken, zonder cookies en
+      zonder persoonsgegevens
     </li>
     <li>GitHub Pages: de hosting van de website</li>
     <li>Google Fonts: het laden van de lettertypes op de website</li>

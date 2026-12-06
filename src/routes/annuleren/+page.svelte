@@ -6,7 +6,7 @@
   import { db } from "$lib/firebase.js";
 
   // Annuleren via de link in de bevestigingsmail: /annuleren#<id>.<code>.
-  // Het stuk na # gaat niet naar de server of naar Plausible. Annuleren gebeurt
+  // Het stuk na # gaat niet naar de server of naar de statistieken. Annuleren gebeurt
   // pas na een klik (niet bij het openen), zodat een virusscanner die links in
   // mails opent niets annuleert. Of de code klopt, controleert Firestore
   // (zie magZelfAnnuleren in firestore.rules).
