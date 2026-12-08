@@ -45,7 +45,7 @@
   let recapLaadt = $state(false);
 
   // galerijfoto's staan in een map met dezelfde naam als de slug,
-  // bijv. fotos/diensten/talent-night/
+  // bijv. fotos/diensten/evenementen/
   const galerijFotos = import.meta.glob(
     "../../../lib/assets/fotos/diensten/*/*.avif",
     { eager: true, import: "default" }

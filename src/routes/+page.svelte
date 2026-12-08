@@ -1233,9 +1233,9 @@
     line-height: 0.9;
     overflow-wrap: break-word;
   }
-  /* OPTREDENS op één regel: de lettergrootte volgt de breedte van het blok */
+  /* EVENEMENTEN op één regel: de lettergrootte volgt de breedte van het blok */
   .service-big .service-title {
-    font-size: clamp(32px, 13.5cqi, 96px);
+    font-size: clamp(24px, 11cqi, 80px);
     line-height: 0.85;
   }
   .service-wide .service-title {

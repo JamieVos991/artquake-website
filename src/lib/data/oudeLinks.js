@@ -16,3 +16,10 @@ export const oudeArtiestSlugs = {
 	"the-border-2": "the-border",
 	marenne: "marenne-de-boer",
 };
+
+// /diensten/oud -> /diensten/nieuw, na het hernoemen van een dienst
+export const oudeDienstSlugs = {
+	"talent-night": "evenementen",
+	"jam-sessies": "jamsessies",
+	"foto-shoots": "fotoshoots",
+};

@@ -122,6 +122,14 @@
     if (geladen) openUitHash(hash);
     else wachtendeHash = hash;
   });
+  // Al op deze pagina en dan een artiestlink openen (geplakt in hetzelfde tabblad,
+  // of een telefoon die het open tabblad hergebruikt): dan verandert alleen de #,
+  // en daar reageert afterNavigate niet op
+  function bijHashWissel() {
+    if (!location.hash) return;
+    if (geladen) openUitHash(location.hash);
+    else wachtendeHash = location.hash;
+  }
 
   // Laad meer: zolang de foto's van de volgende kaarten laden, staan er
   // skeletkaarten onderaan; daarna verschijnen de kaarten compleet
@@ -150,6 +158,8 @@
       });
   });
 </script>
+
+<svelte:window onhashchange={bijHashWissel} />
 
 <svelte:head>
   <title>Artiesten | Artquake</title>

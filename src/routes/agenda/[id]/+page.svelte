@@ -7,6 +7,7 @@
   import { agendaFotoPositie } from "$lib/data/agendaFoto.js";
   import { WHATSAPP } from "$lib/data/site.js";
   import { kopieerTekst } from "$lib/kopieer.js";
+  import { agendaSchema } from "$lib/data/agendaSchema.js";
 
   let { data } = $props();
 
@@ -55,6 +56,10 @@
         })
       : ""
   );
+  // gestructureerde data voor Google (Event): datum, tijd, locatie, prijs
+  const schema = $derived(
+    weg ? null : agendaSchema(item, alineas[0] || [item.ondertitel, item.place].filter(Boolean).join(", ") || item.band)
+  );
   const korteDatum = $derived(item.date ? item.date.split("-").reverse().slice(0, 2).join(".") : "");
   // optionele aanmeldlink uit het dashboard; alleen een echte https-link tonen
   const aanmeldLink = $derived(/^https:\/\/\S+$/.test(item.aanmeldLink ?? "") ? item.aanmeldLink : "");
@@ -94,6 +99,9 @@
     name="description"
     content={[item.ondertitel, langeDatum(item.date), item.place, agendaPrijs(item)].filter(Boolean).join(" · ")}
   />
+  {#if schema}
+    {@html `<script type="application/ld+json">${schema}</` + `script>`}
+  {/if}
 </svelte:head>
 
 <DeelVoorbeeld

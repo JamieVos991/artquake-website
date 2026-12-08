@@ -1,11 +1,12 @@
 export const diensten = [
 	{
-		// de slug blijft talent-night: oude links blijven werken en de video's en
-		// foto's staan onder die naam
-		slug: "talent-night",
+		// slug = het stukje in de link (/diensten/evenementen) en de naam van de
+		// video's en fotomap. Verander je een slug, zet de oude dan in
+		// oudeDienstSlugs (oudeLinks.js), zodat oude links blijven werken.
+		slug: "evenementen",
 		id: "01",
-		title: "OPTREDENS",
-		heading: "Optredens",
+		title: "EVENEMENTEN",
+		heading: "Evenementen",
 		// video: src/lib/assets/videos/diensten/<slug>.mp4 (geen bestand = geen video)
 		videoLabel: "AFTERMOVIE",
 		videoNaast: true,
@@ -45,7 +46,7 @@ export const diensten = [
 		intro: "Podium voor jong talent",
 		// metaBeschrijving: de tekst die Google onder de link laat zien
 		metaBeschrijving:
-			"Optredens van Artquake: 5 keer per jaar Talent Night in poppodium B3 in Sint Pancras en optredens in het Alkmaars Bierhuis. Een podium voor jong talent.",
+			"Evenementen van Artquake: 5 keer per jaar Talent Night in poppodium B3 in Sint Pancras en optredens in het Alkmaars Bierhuis. Een podium voor jong talent.",
 		// een lege regel (\n\n) begint een nieuwe alinea
 		text: "We organiseren 5 keer per jaar Talent Night in poppodium B3 in Sint Pancras. Op zo'n avond staan meerdere artiesten kort achter elkaar op hetzelfde podium, voor een zaal vol publiek, vrienden, familie en scouts. Het is dé plek om ervaring op te doen, uitgedaagd en gezien te worden!\n\nTegelijkertijd is Talent Night dé uitgaansavond voor en door jongeren uit Dijk & Waard en omgeving. Voor liefhebbers van live-muziek, dansen en feesten!\n\nDaarnaast bieden we met Artquake in het Alkmaars Bierhuis jonge muzikanten meer mogelijkheden om op te treden.",
 	},
@@ -76,7 +77,7 @@ export const diensten = [
 		text: "Bij Artquake Visuele kunst draait het om kunst maken, samen ons werk laten zien op markten of exposities, en leren praten over je werk in een fijne omgeving.\n\nHet is een plek waar je jouw talent voor schilderen, fotografie, tekenen, textiel, keramiek en schrijven kunt ontdekken, samen met andere jonge kunstliefhebbers.\n\nVan schilderijen tot fotografie en installaties: op onze exposities laat je je werk zien aan een publiek dat er speciaal voor komt. Wij regelen de locatie, de opbouw en de promotie, zodat jij je kunt richten op je werk.",
 	},
 	{
-		slug: "jam-sessies",
+		slug: "jamsessies",
 		id: "03",
 		title: "JAM\nSESSIES",
 		heading: "Jamsessies",
@@ -102,7 +103,7 @@ export const diensten = [
 		text: "Geen setlist, geen druk. Gewoon instappen en meespelen. Op onze jamsessies komen muzikanten van verschillende niveaus en genres samen om te experimenteren en elkaar te ontmoeten.\n\nOf je nu voor het eerst met anderen speelt of al jaren op het podium staat: iedereen is welkom. Neem je instrument mee, of kom luisteren en ontdek met wie het klikt.\n\nUit een jam kan zomaar iets nieuws ontstaan: een band, een samenwerking of gewoon een goede avond.",
 	},
 	{
-		slug: "foto-shoots",
+		slug: "fotoshoots",
 		id: "04",
 		title: "FOTO\nSHOOTS",
 		heading: "Fotoshoots",
